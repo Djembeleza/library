@@ -21,7 +21,14 @@ public class WebSecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http) {
         http
                 .authorizeHttpRequests((requests) -> requests.
-                        requestMatchers("/", "/home")
+                        requestMatchers(
+                                "/",
+                                "/home",
+                                "/register",
+                                "/css/**",
+                                "/js/**",
+                                "/images/**"
+                        )
                         .permitAll()
                         .anyRequest()
                         .authenticated())
@@ -41,7 +48,7 @@ public class WebSecurityConfig {
     @Bean
     UserDetailsService userDetailsService(PasswordEncoder passwordEncoder) {
         String password = passwordEncoder.encode("password");
-        UserDetails user = User.withUsername("user").password(password).roles("USER").build();
+        UserDetails user = User.withUsername("user@gmail.com").password(password).roles("USER").build();
         return new InMemoryUserDetailsManager(user);
     }
 }
