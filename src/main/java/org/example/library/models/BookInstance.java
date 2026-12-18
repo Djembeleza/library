@@ -1,0 +1,26 @@
+package org.example.library.models;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.PastOrPresent;
+
+import java.time.LocalDate;
+
+
+@Entity
+public class BookInstance extends BaseEntity {
+    @ManyToOne
+    private Book book;
+    private String imprint;
+
+    @PastOrPresent
+    @Column(name = "due_back")
+    private LocalDate dueBack;
+
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "loan_status")
+    private LoanStatus loanStatus;
+
+    protected BookInstance() {}
+
+}

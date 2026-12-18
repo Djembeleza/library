@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base :: layout('Home', ~{::main})}">
+
+<body>
+
+<main class="container py-5">
+
+    <div class="p-5 bg-white rounded-3 shadow-sm">
+
+        <h1 class="display-5 fw-bold">
+            Welcome to My Blog
+        </h1>
+
+        <p class="lead text-secondary">
+            Discover articles, tutorials and insights
+            from our community.
+        </p>
+
+        <a th:href="@{/posts}"
+           class="btn btn-primary btn-lg">
+            Explore Posts
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>
