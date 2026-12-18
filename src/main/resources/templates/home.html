@@ -1,29 +1,110 @@
-
 <!DOCTYPE html>
 <html lang="en"
       xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layouts/base :: layout('Home', ~{::main})}">
+      th:replace="~{layouts/base :: layout('Library Dashboard', ~{::main})}">
 
 <body>
 
 <main class="container py-5">
 
-    <div class="p-5 bg-white rounded-3 shadow-sm">
-
-        <h1 class="display-5 fw-bold">
-            Welcome to My Blog
-        </h1>
-
+    <div class="mb-4">
+        <h1 class="display-5 fw-bold">Library Dashboard</h1>
         <p class="lead text-secondary">
-            Discover articles, tutorials and insights
-            from our community.
+            Welcome to the Library Management System.
+            Here is an overview of your library.
         </p>
+    </div>
 
-        <a th:href="@{/posts}"
-           class="btn btn-primary btn-lg">
-            Explore Posts
-        </a>
+    <div class="row g-4">
 
+        <!-- Total Books -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-secondary">Total Books</h6>
+                    <h2 class="display-6 fw-bold text-primary"
+                        th:text="${stats.numBooks}">
+                        0
+                    </h2>
+                    <p class="mb-0 text-secondary">
+                        Books registered in the library
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Book Instances -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-secondary">Book Copies</h6>
+                    <h2 class="display-6 fw-bold text-info"
+                        th:text="${stats.numInstances}">
+                        0
+                    </h2>
+                    <p class="mb-0 text-secondary">
+                        Total physical book copies
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Book Instances -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-secondary">Available Copies</h6>
+                    <h2 class="display-6 fw-bold text-success"
+                        th:text="${stats.numInstancesAvailable}">
+                        0
+                    </h2>
+                    <p class="mb-0 text-secondary">
+                        Copies available for borrowing
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Authors -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-secondary">Total Authors</h6>
+                    <h2 class="display-6 fw-bold text-warning"
+                        th:text="${stats.numAuthors}">
+                        0
+                    </h2>
+                    <p class="mb-0 text-secondary">
+                        Authors registered in the library
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Links -->
+    <div class="mt-5">
+        <h3 class="mb-3">Quick Links</h3>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <a th:href="@{/books}"
+               class="btn btn-primary">
+                Browse Books
+            </a>
+
+            <a th:href="@{/authors}"
+               class="btn btn-outline-primary">
+                View Authors
+            </a>
+
+            <a th:href="@{/book-instances}"
+               class="btn btn-outline-secondary">
+                Manage Book Copies
+            </a>
+
+        </div>
     </div>
 
 </main>
