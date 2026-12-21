@@ -24,9 +24,21 @@ public class BookInstance extends BaseEntity {
     @Column(name = "due_back")
     private LocalDate dueBack;
 
+
+    @ManyToOne
+    private User borrower;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "loan_status")
     private LoanStatus loanStatus;
+
+    public User getBorrower() {
+        return borrower;
+    }
+
+    public void setBorrower(User borrower) {
+        this.borrower = borrower;
+    }
 
     protected BookInstance() {}
 

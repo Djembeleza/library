@@ -25,6 +25,7 @@ public class WebSecurityConfig {
                                 "/",
                                 "/home",
                                 "/register",
+                                "/error",
                                 "/css/**",
                                 "/js/**",
                                 "/images/**"
@@ -34,6 +35,7 @@ public class WebSecurityConfig {
                         .authenticated())
                 .formLogin((form) -> form
                         .loginPage("/login")
+                        .defaultSuccessUrl("/")
                         .usernameParameter("email")
                         .permitAll())
                 .logout(LogoutConfigurer::permitAll);

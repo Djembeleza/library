@@ -1,4 +1,6 @@
+
 <nav xmlns:th="http://www.thymeleaf.org"
+     xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
      th:fragment="navigation"
      class="navbar navbar-expand-lg navbar-dark bg-dark">
 
@@ -6,7 +8,7 @@
 
         <a class="navbar-brand fw-bold"
            th:href="@{/}">
-          Library
+            Library
         </a>
 
         <button class="navbar-toggler"
@@ -45,15 +47,42 @@
 
             <div class="d-flex gap-2">
 
-                <a class="btn btn-outline-light btn-sm"
-                   th:href="@{/login}">
-                    Login
-                </a>
+                <!-- Visible to unauthenticated users -->
+                <div sec:authorize="isAnonymous()"
+                     class="d-flex gap-2">
 
-                <a class="btn btn-primary btn-sm"
-                   th:href="@{/register}">
-                    Register
-                </a>
+                    <a class="btn btn-outline-light btn-sm"
+                       th:href="@{/login}">
+                        Login
+                    </a>
+
+                    <a class="btn btn-primary btn-sm"
+                       th:href="@{/register}">
+                        Register
+                    </a>
+
+                </div>
+
+                <!-- Visible to authenticated users -->
+                <div sec:authorize="isAuthenticated()"
+                     class="d-flex align-items-center gap-3">
+
+                    <span class="text-light">
+                        Welcome,
+                        <strong sec:authentication="name"></strong>
+                    </span>
+
+                    <form th:action="@{/logout}"
+                          method="post">
+
+                        <button type="submit"
+                                class="btn btn-outline-danger btn-sm">
+                            Logout
+                        </button>
+
+                    </form>
+
+                </div>
 
             </div>
 
