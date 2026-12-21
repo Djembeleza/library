@@ -9,6 +9,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class RegistrationController {
@@ -27,7 +28,7 @@ public class RegistrationController {
     @PostMapping("/register")
     public String registerUser(@Valid @ModelAttribute("registerDto") RegisterDto registerDto,
                                BindingResult bindingResult,
-                               Model model) {
+                               Model model, RedirectAttributes redirectAttributes) {
 
         if (bindingResult.hasErrors()) {
             return "register";
@@ -35,6 +36,7 @@ public class RegistrationController {
 
         try {
             userService.registerUser(registerDto);
+            redirectAttributes.addFlashAttribute("sucessMessage", "Your account has been created successfully. You can now log in");
             return "redirect:/login?registered";
         } catch (IllegalArgumentException e) {
             model.addAttribute("registrationError", e.getMessage());

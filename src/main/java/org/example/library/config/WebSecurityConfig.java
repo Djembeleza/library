@@ -35,8 +35,11 @@ public class WebSecurityConfig {
                         .authenticated())
                 .formLogin((form) -> form
                         .loginPage("/login")
-                        .defaultSuccessUrl("/")
+                        .loginProcessingUrl("/login")
                         .usernameParameter("email")
+                        .passwordParameter("password")
+                        .defaultSuccessUrl("/")
+                        .failureUrl("/login?error")
                         .permitAll())
                 .logout(LogoutConfigurer::permitAll);
         return http.build();
@@ -45,12 +48,5 @@ public class WebSecurityConfig {
     @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
-    }
-
-    @Bean
-    UserDetailsService userDetailsService(PasswordEncoder passwordEncoder) {
-        String password = passwordEncoder.encode("password");
-        UserDetails user = User.withUsername("user@gmail.com").password(password).roles("USER").build();
-        return new InMemoryUserDetailsManager(user);
     }
 }
